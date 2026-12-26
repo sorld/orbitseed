@@ -29,3 +29,33 @@ test('Changing the controls affects the picture', () => {
     Buffer.from(frame(sample,{...settings,palette})).toString('base64')));
   assert.equal(different.size,Object.keys(presets).length);
 });
+
+test('All materials tile across the seam with and without a sky', () => {
+  for (const palette of Object.keys(presets)) {
+    const s = {...settings,palette};
+    assert.deepEqual(frame(sample,s,-.25,true),frame(sample,s,.75,true));
+    const a=frame(sample,s,.25), b=frame(sample,s,1.25);
+    assert.deepEqual(a,b);
+    for(let i=3;i<a.length;i+=4)assert.equal(a[i],255);
+  }
+});
+test('Lighting, rings and a fine atlas work without regenerating the seed', () => {
+  const high = frame(sample,settings,0,true,576);
+  assert.equal(high.length,576*576*4);
+  const fields = sample.fields;
+  const dark = frame(sample,{...settings,sun:137},0,true,576);
+  assert.notDeepEqual(dark,high);
+  const noRing = frame(sample,{...settings,rings:false},0,true,576);
+  let extension=0;
+  for(let i=3;i<high.length;i+=4) if(!noRing[i] && high[i]) extension++;
+  assert.ok(extension>1000);
+  assert.equal(sample.fields,fields);
+  assert.deepEqual(frame(sample,settings,0,true,576),high);
+});
+test('A quick thumbnail cannot contaminate the final render', () => {
+  const preview=world('Andromeda',{preview:true});
+  const icon=frame(preview,settings,0,true,96);
+  assert.equal(icon.length,96*96*4);
+  assert.notDeepEqual(frame(preview,settings),first);
+  assert.deepEqual(frame(sample,settings),first);
+});
