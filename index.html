@@ -3,57 +3,60 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Orbitseed • Pixel planet studio</title>
+  <meta name="color-scheme" content="dark">
+  <title>Orbitseed · Planet studio</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <div class="logo">
-      <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
-        <circle cx="24" cy="24" r="13" fill="#ffb57d"/>
-        <ellipse cx="24" cy="24" rx="23" ry="6" transform="rotate(-28 24 24)" stroke="#100f20" stroke-width="5" fill="none"/>
-        <ellipse cx="24" cy="24" rx="23" ry="6" transform="rotate(-28 24 24)" stroke="#ffb57d" stroke-width="2" fill="none"/>
-      </svg>Orbitseed
-    </div>
-    <div class="tag">PIXEL PLANET STUDIO</div>
-    <button id="copy">Copy recipe</button>
+    <div class="brand"><svg viewBox="0 0 42 38" aria-hidden="true">
+      <circle cx="21" cy="19" r="13.8" fill="currentColor"/>
+      <path d="M32 9C50 3 35 21 16 28S0 26 9 18" fill="none" stroke="#10121b" stroke-width="5"/>
+      <path d="M32 9C50 3 35 21 16 28S0 26 9 18" fill="none" stroke="currentColor" stroke-width="2.2"/>
+    </svg>Orbitseed</div>
+    <span class="sub">Planet studio</span>
+    <button id="copy"><svg viewBox="0 0 20 20"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 4V3a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v8a1 1 0 0 0 1 1h1"/></svg>Copy recipe</button>
   </header>
   <main>
     <section class="space" aria-label="Live planet">
-      <div class="id">CATALOG <span id="number"></span></div>
-      <canvas width="192" height="192" id="planet" aria-label="Rotating planet"></canvas>
-      <div class="caption">
-        <h1 id="title"></h1>
-        <div class="controls">
-          <button id="play" aria-label="Pause rotation">Ⅱ</button>
-          <input type="range" id="angle" aria-label="Longitude" min="0" max="359" value="0">
-          <output id="deg" for="angle">0°</output>
-        </div>
+      <canvas id="stars" aria-hidden="true"></canvas>
+      <canvas id="planet" width="576" height="576" tabindex="0" aria-label="Rotating planet"></canvas>
+      <div class="identity"><div class="id">CAT. <span id="number"></span></div><h1 id="title"></h1></div>
+      <div class="player">
+        <button id="play" aria-label="Pause rotation">
+          <svg viewBox="0 0 20 20"><path d="M5 3l12 7-12 7z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg>
+        </button>
+        <input type="range" id="angle" aria-label="Longitude" min="0" max="359" value="0">
+        <output id="deg" for="angle">0°</output>
       </div>
     </section>
     <section class="panel" aria-label="Planet editor">
-      <div class="row"><label for="seed">World seed</label><button id="random">Shuffle ↻</button></div>
+      <div class="row"><label for="seed">World seed</label><button id="random"><svg viewBox="0 0 20 20"><path d="M2 5h2c5 0 7 10 12 10h2m-3-3 3 3-3 3M2 15h2q2 0 4-3m4-4q2-3 4-3h2m-3-3 3 3-3 3"/></svg>Shuffle</button></div>
       <input id="seed" value="Nacre" maxlength="64" spellcheck="false" autocomplete="off" placeholder="Enter a word">
-      <div class="row"><span id="pLabel">Palette</span><output id="selected"></output></div>
+      <div class="row"><span id="pLabel">World type</span><output id="selected"></output></div>
       <div id="palettes" role="group" aria-labelledby="pLabel"></div>
-      <div class="row"><label for="water">Sea level</label><output id="level" for="water"></output></div>
+      <div class="row"><label for="water" id="levelLabel">Sea level</label><output id="level" for="water"></output></div>
       <input type="range" id="water" min="30" max="70" value="51">
-      <div class="row toggles">
-        <label><input id="clouds" type="checkbox" checked> Clouds</label>
-        <label><input id="rings" type="checkbox" checked> Rings</label>
+      <div class="row"><label for="sun">Light angle</label><output id="sunValue" for="sun"></output></div>
+      <input type="range" id="sun" min="8" max="155" value="67">
+      <div class="toggles">
+        <label>Clouds<input id="clouds" type="checkbox" checked></label>
+        <label>Rings<input id="rings" type="checkbox" checked></label>
+        <label>Pixel art<input id="pixel" type="checkbox"></label>
       </div>
       <div class="export">
-        <label><input type="checkbox" id="clear" checked> Transparent export</label>
-        <button id="save">Save PNG <span>1152 x 1152</span></button>
-        <button id="sheet">Sprite sheet <span>24 frames</span></button>
-        <small id="status" role="status">All rendering happens on your device.</small>
+        <label>Transparent export<input type="checkbox" id="clear" checked></label>
+        <button id="save"><svg viewBox="0 0 20 20"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>Save PNG <span>1152 × 1152</span></button>
+        <button id="sheet"><svg viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" rx="1"/><path d="M2 10h16M10 2v16"/></svg>Sprite sheet <span>24 frames</span></button>
       </div>
+      <div id="status" role="status" hidden></div>
     </section>
   </main>
   <dialog>
     <form method="dialog"><button>Close</button></form>
     <h2>Planet recipe</h2>
-    <p>Copy these settings and paste them after the address of any Orbitseed page.</p>
+    <p>Copy these settings and paste them after the address of another Orbitseed page.</p>
     <textarea id="recipe" readonly aria-label="Planet recipe"></textarea>
   </dialog>
   <script src="planet.js"></script>
