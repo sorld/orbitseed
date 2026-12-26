@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbitseed • Pixel planet studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="13" fill="#ffb57d"/>
+        <ellipse cx="24" cy="24" rx="23" ry="6" transform="rotate(-28 24 24)" stroke="#100f20" stroke-width="5" fill="none"/>
+        <ellipse cx="24" cy="24" rx="23" ry="6" transform="rotate(-28 24 24)" stroke="#ffb57d" stroke-width="2" fill="none"/>
+      </svg>Orbitseed
+    </div>
+    <div class="tag">PIXEL PLANET STUDIO</div>
+    <button id="copy">Copy recipe</button>
+  </header>
+  <main>
+    <section class="space" aria-label="Live planet">
+      <div class="id">CATALOG <span id="number"></span></div>
+      <canvas width="192" height="192" id="planet" aria-label="Rotating planet"></canvas>
+      <div class="caption">
+        <h1 id="title"></h1>
+        <div class="controls">
+          <button id="play" aria-label="Pause rotation">Ⅱ</button>
+          <input type="range" id="angle" aria-label="Longitude" min="0" max="359" value="0">
+          <output id="deg" for="angle">0°</output>
+        </div>
+      </div>
+    </section>
+    <section class="panel" aria-label="Planet editor">
+      <div class="row"><label for="seed">World seed</label><button id="random">Shuffle ↻</button></div>
+      <input id="seed" value="Nacre" maxlength="64" spellcheck="false" autocomplete="off" placeholder="Enter a word">
+      <div class="row"><span id="pLabel">Palette</span><output id="selected"></output></div>
+      <div id="palettes" role="group" aria-labelledby="pLabel"></div>
+      <div class="row"><label for="water">Sea level</label><output id="level" for="water"></output></div>
+      <input type="range" id="water" min="30" max="70" value="51">
+      <div class="row toggles">
+        <label><input id="clouds" type="checkbox" checked> Clouds</label>
+        <label><input id="rings" type="checkbox" checked> Rings</label>
+      </div>
+      <div class="export">
+        <label><input type="checkbox" id="clear" checked> Transparent export</label>
+        <button id="save">Save PNG <span>1152 x 1152</span></button>
+        <button id="sheet">Sprite sheet <span>24 frames</span></button>
+        <small id="status" role="status">All rendering happens on your device.</small>
+      </div>
+    </section>
+  </main>
+  <dialog>
+    <form method="dialog"><button>Close</button></form>
+    <h2>Planet recipe</h2>
+    <p>Copy these settings and paste them after the address of any Orbitseed page.</p>
+    <textarea id="recipe" readonly aria-label="Planet recipe"></textarea>
+  </dialog>
+  <script src="planet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

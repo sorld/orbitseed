@@ -1,0 +1,62 @@
+* {box-sizing:border-box}
+:root {--peach:#ffb57d; --ink:#100f20; --line:#363440; --muted:#aaa8bc; font:16px system-ui,sans-serif; background:#0c0d1c; color:#f8f2e9; color-scheme:dark}
+body {margin:0 auto; max-width:1370px; padding:0 clamp(16px,5vw,68px) 25px}
+header,.row,.logo,.controls,.caption {display:flex; align-items:center; gap:12px}
+header {height:91px; border-bottom:1px solid #2c2d40}
+.logo {font-size:28px; letter-spacing:-1px; font-weight:750}
+button,input,textarea {font:inherit; color:inherit}
+button {border:1px solid #464556; background:transparent; padding:10px 16px; border-radius:11px; cursor:pointer; font-size:14px; font-weight:600; touch-action:manipulation}
+button:hover,button:focus-visible {border-color:var(--peach); color:var(--peach)}
+button:disabled {opacity:.65; cursor:progress}
+.tag,.id,.export span,output,small {font:12px ui-monospace,monospace; color:var(--muted)}
+.tag,.id {letter-spacing:1.6px}
+.tag {margin-left:14px}
+#copy {margin-left:auto}
+main {display:grid; grid-template-columns:minmax(0,1fr) clamp(340px,31vw,406px); align-items:center; gap:clamp(20px,4vw,70px); margin-top:clamp(18px,4.4vh,74px)}
+.space {position:relative; text-align:center}
+.id {position:absolute; left:0; top:5px; background:#0c0d1ce6; padding:4px}
+#number {color:var(--peach)}
+canvas {display:block; width:min(100%,72vh); margin:auto; image-rendering:pixelated; aspect-ratio:1}
+.caption {justify-content:space-between; flex-wrap:wrap}
+h1 {font-family:Georgia,serif; font-weight:normal; font-size:clamp(36px,4.2vw,64px); letter-spacing:-1.6px; margin:0; text-align:left; overflow-wrap:anywhere; max-width:100%}
+.controls {max-width:100%}
+#play {border-radius:50%; width:42px; height:42px; padding:0; flex-shrink:0; color:var(--peach)}
+input[type=range] {width:100%; min-width:0; margin:0; cursor:pointer; accent-color:var(--peach); height:24px}
+#angle {width:118px}
+#deg {min-width:36px}
+.panel,dialog {padding:clamp(22px,2.4vw,34px); border:1px solid var(--line); background:#191929; border-radius:22px}
+.row {justify-content:space-between; margin:20px 0 10px; font-weight:550}
+.panel>.row:first-child {margin-top:0}
+#random {padding:4px 0; color:var(--peach); border:0}
+#seed,textarea {display:block; width:100%; border:1px solid #444359; border-radius:10px; background:#0e0e1e; padding:13px 15px}
+#palettes {display:flex; gap:9px}
+#palettes button {padding:0; border:3px solid #191929; border-radius:10px; flex:1; height:48px; outline:1px solid transparent}
+#palettes button[aria-pressed=true], #palettes button:hover, #palettes button:focus-visible {outline:2px solid #ffcfaa}
+#selected {text-transform:capitalize}
+input[type=checkbox] {width:18px; height:18px; margin:0; accent-color:var(--peach)}
+label {cursor:pointer; display:flex; align-items:center; gap:9px}
+.toggles {justify-content:flex-start; gap:22px; margin-bottom:22px}
+.export {display:grid; gap:12px; border-top:1px solid #3c394c; padding-top:21px}
+.export label {font-size:14px; margin-bottom:4px}
+.export button {display:flex; align-items:center; justify-content:space-between; font-size:16px; padding:14px 16px}
+#save {background:var(--peach); color:var(--ink); border-color:var(--peach)}
+#save:hover {background:#ffc69b}
+#save span {color:#55321a}
+small {line-height:1.5; min-height:20px}
+dialog {width:min(90vw,480px)}
+dialog::backdrop {background:#090b19bd}
+dialog form {float:right}
+textarea {height:130px}
+@media(max-width:820px) {
+  main {grid-template-columns:1fr; max-width:580px; margin:16px auto}
+  .tag {display:none}
+  header {height:72px}
+  .logo {font-size:22px; gap:6px}
+  .logo svg {width:36px}
+  .caption {gap:10px}
+  .controls {gap:6px}
+  #angle {width:84px}
+  #copy {padding:9px}
+  canvas {width:min(100%,55vh)}
+  .id {font-size:10px}
+}
